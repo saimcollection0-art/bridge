@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Deals & Offers</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f5f7fa;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      font-size: 28px;
+      color: #2c3e50;
+      margin-bottom: 8px;
+    }
+    header p {
+      color: #7f8c8d;
+      font-size: 15px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+    .card p {
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .smart-btn {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+    }
+    .smart-btn:hover { background: #1d4ed8; }
+    footer {
+      text-align: center;
+      color: #999;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Today's Best Offers</h1>
+      <p>Handpicked deals updated daily</p>
+    </header>
+
+    <div class="card">
+      <h2>Featured Deal #1</h2>
+      <p>Check out this limited-time offer. Click below to view details.</p>
+      <button class="smart-btn" data-link="1">View Offer →</button>
+    </div>
+
+    <div class="card">
+      <h2>Featured Deal #2</h2>
+      <p>Popular among users this week. Don't miss out.</p>
+      <button class="smart-btn" data-link="2">View Offer →</button>
+    </div>
+
+    <div class="card">
+      <h2>Featured Deal #3</h2>
+      <p>Trending now — limited availability.</p>
+      <button class="smart-btn" data-link="3">View Offer →</button>
+    </div>
+
+    <footer>
+      © 2025 Daily Deals. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    // ==== APNE ADSTERRA SMART LINKS YAHAN DAALO ====
+    const SMART_LINKS = [
+      "https://asiafilm.org/4/72b4b9f35b85d03c655a85590cfdb947",
+      "https://full-measure.org/4/93f4060d7409f792069a556a54972f4e",
+      "https://full-measure.org/4/40a52e6d3c12c19533364bf2b785686e",
+      "https://full-measure.org/4/ddfd05bb8ff7daf89d47afe4d113e21d",
+      "https://full-measure.org/4/b6c774a0f2a03e497550a92a6fc84022",
+      "https://full-measure.org/4/32298951aadce00145739cdb4296c809",
+      "https://full-measure.org/4/537e9295b916f8ac2d39d82201c26d19",
+      "https://full-measure.org/4/a3070c01b5c4b0d263208eac85b408a4",
+      "https://full-measure.org/4/9d852dc604922c4bd452fc5e5449a2b7",
+      "https://full-measure.org/4/059e8880f8d83a45089f73de240fb3f5",
+      "https://full-measure.org/4/98924234c95c4020e6b5642d743b42c8",
+      "https://full-measure.org/4/f0632e6f9cd839a0703962d36128fc35",
+      "https://full-measure.org/4/0dd51e82d4ab75cc99a3dc4b5c1e37eb",
+      "https://full-measure.org/4/03ae40cd7fbff7c275a3368bb604e279",
+      "https://full-measure.org/4/177ba9f3e0761342ecbfac1fd41bf1b8",
+      "https://full-measure.org/4/bf0cbd626697d4c0280270892447e49e",
+      "https://full-measure.org/4/4d1494f4ad93de2a35864721a8a07587",
+      "https://full-measure.org/4/31e7ce2cd7c7f3f0778da13e2a6fb55c",
+      "https://asiafilm.org/4/b68b100fb2d10c59bad8d2b48536960d",
+      "https://asiafilm.org/4/5f6169ad872d178ce394b63a8a987caa",
+      "https://asiafilm.org/4/85ee0c7498f440eca1e4f825319924cc",
+      "https://asiafilm.org/4/e986ff466ca060ccbaa4c042276a0764",
+      "https://asiafilm.org/4/25c025bedd8af6c2b5273d39253104bb",
+      "https://asiafilm.org/4/938fbd780028424c3401ac85fba310a9",
+      "https://asiafilm.org/4/43816345098ff30c43614d35ce288dd8"
+    ];
+
+    // Har click pe different link (repeat avoid)
+    let lastIndex = -1;
+    function pickLink() {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * SMART_LINKS.length);
+      } while (idx === lastIndex && SMART_LINKS.length > 1);
+      lastIndex = idx;
+      return SMART_LINKS[idx];
+    }
+
+    // Har button ko click handler
+    document.querySelectorAll('.smart-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const url = pickLink();
+        window.location.href = url;
+      });
+    });
+  </script>
+</body>
+</html>
